@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Couples Games 🧡</title>
+    <title>Together 🧡</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
     <style>
         :root {
             --bg: #FFF9F8;
-            --primary: #FF8C69; /* Soft Orange */
-            --secondary: #FFB7B2; /* Pastel Pink */
+            --primary: #FF8C69;
+            --secondary: #FFB7B2;
             --accent: #FF6B6B;
             --text: #5A4E4A;
             --white: #ffffff;
@@ -37,7 +37,6 @@
             width: 100%;
             max-width: 440px;
             text-align: center;
-            position: relative;
         }
 
         h1 { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 2.2rem; margin: 0 0 10px 0; }
@@ -52,17 +51,11 @@
             padding: 20px 10px;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            display: flex; flex-direction: column; align-items: center;
         }
-        .game-card:hover { 
-            transform: translateY(-5px); 
-            border-color: var(--secondary);
-            background: #FFF5F3;
-        }
+        .game-card:hover { transform: translateY(-5px); border-color: var(--secondary); background: #FFF5F3; }
         .game-card svg { width: 60px; height: 60px; margin-bottom: 12px; }
-        .game-card b { font-size: 0.9rem; color: var(--text); letter-spacing: 0.5px; }
+        .game-card b { font-size: 0.9rem; color: var(--text); }
 
         /* --- UI COMPONENTS --- */
         .btn {
@@ -70,19 +63,16 @@
             cursor: pointer; transition: 0.2s; font-family: 'Quicksand'; margin-bottom: 12px; font-size: 1rem;
         }
         .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 15px rgba(255, 140, 105, 0.3); }
-        .btn-primary:hover { background: var(--accent); transform: scale(1.02); }
         .btn-outline { background: transparent; border: 2px solid var(--secondary); color: var(--accent); }
-        .btn-outline:hover { background: var(--bg); }
 
         input {
             width: 100%; padding: 15px; margin-bottom: 20px; border: 2px solid #F0E0DD;
             border-radius: 15px; font-family: inherit; font-size: 1.1rem; box-sizing: border-box; text-align: center; outline: none;
         }
-        input:focus { border-color: var(--primary); }
 
         .instructions {
             background: #FFF5F3; color: #8A706A; padding: 15px; text-align: left; 
-            font-size: 0.85rem; margin-bottom: 25px; border-radius: 15px; line-height: 1.4;
+            font-size: 0.85rem; margin-bottom: 25px; border-radius: 15px;
         }
 
         .view { display: none; animation: fadeIn 0.4s ease; }
@@ -91,16 +81,14 @@
 
         /* --- GAME BOARDS --- */
         .ttt-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 25px 0; }
-        .ttt-cell { aspect-ratio: 1; background: #FFF5F3; border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 2rem; cursor: pointer; transition: 0.2s; }
-        .ttt-cell:hover { background: #FFEBE6; }
+        .ttt-cell { aspect-ratio: 1; background: #FFF5F3; border-radius: 15px; display: flex; justify-content: center; align-items: center; font-size: 2rem; cursor: pointer; }
 
         .keyboard { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 20px; }
-        .key { padding: 10px 12px; background: #F8EDED; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: 0.2s; }
+        .key { padding: 10px 12px; background: #F8EDED; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; }
         .key.disabled { opacity: 0.2; cursor: default; }
 
         .share-row { display: flex; gap: 10px; }
-        .wa-btn { background: #25D366; color: white; width: 80px; font-size: 0.8rem; }
-
+        .wa-btn { background: #25D366; color: white; width: 100px; }
         .status-msg { font-weight: 600; margin: 15px 0; color: var(--primary); }
     </style>
 </head>
@@ -111,7 +99,7 @@
     <!-- MAIN MENU -->
     <div id="view-menu" class="view active">
         <h1>Together 🧡</h1>
-        <p>Simple games for favorite people.</p>
+        <p>Minimalist games for favorite people.</p>
         <div class="game-grid">
             <div class="game-card" onclick="initiateRoom('tictactoe')">
                 <svg viewBox="0 0 100 100"><rect x="35" y="10" width="4" height="80" rx="2" fill="#FFB7B2"/><rect x="61" y="10" width="4" height="80" rx="2" fill="#FFB7B2"/><rect x="10" y="35" width="80" height="4" rx="2" fill="#FFB7B2"/><rect x="10" y="61" width="80" height="4" rx="2" fill="#FFB7B2"/><path d="M20,20 L30,30 M30,20 L20,30" stroke="#FF8C69" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="6" stroke="#FF8C69" stroke-width="4" fill="none"/></svg>
@@ -140,36 +128,31 @@
         <div id="link-area" style="display:none;">
             <input type="text" id="invite-link" readonly>
             <div class="share-row">
-                <button class="btn btn-primary" onclick="copyLink()">Copy Link</button>
+                <button class="btn btn-primary" onclick="copyLink()">Copy</button>
                 <button class="btn wa-btn" onclick="shareWhatsApp()">WhatsApp</button>
             </div>
         </div>
-        <button class="btn btn-outline" onclick="goHome()">Cancel</button>
+        <button class="btn btn-outline" onclick="goHome()">Back Home</button>
     </div>
 
-    <!-- TIC TAC TOE -->
+    <!-- GAME VIEWS (TTT, HM, CB, DB) -->
     <div id="view-tictactoe" class="view">
         <h2>Tic Tac Toe</h2>
-        <div class="instructions">Classic fun! Match three 🧡 in a row, column, or diagonal to win.</div>
-        <div id="ttt-turn" class="status-msg">Connecting...</div>
+        <div id="ttt-turn" class="status-msg">Waiting for partner...</div>
         <div class="ttt-board" id="ttt-board"></div>
         <button class="btn btn-primary" id="ttt-restart" style="display:none;" onclick="requestRestart()">Play Again</button>
         <button class="btn btn-outline" onclick="goHome()">Back Home</button>
     </div>
 
-    <!-- HANGMAN SETUP -->
     <div id="view-hm-setup" class="view">
         <h2>Set the Word</h2>
-        <div class="instructions">Think of a secret word (e.g., SUNFLOWER). Your partner has 6 tries to guess it!</div>
-        <input type="text" id="hm-input" placeholder="Enter word..." maxlength="12">
+        <input type="text" id="hm-input" placeholder="e.g. HONEY" maxlength="12">
         <button class="btn btn-primary" onclick="hm_setWordAndCreateRoom()">Start Game</button>
         <button class="btn btn-outline" onclick="goHome()">Cancel</button>
     </div>
 
-    <!-- HANGMAN GAME -->
     <div id="view-hangman" class="view">
         <h2>Guess the Word</h2>
-        <div class="instructions">Pick letters to reveal the hidden word. Careful—6 wrong guesses and it's game over!</div>
         <div id="hm-turn" class="status-msg"></div>
         <div id="hm-lives" style="font-size:24px; margin-bottom:15px;"></div>
         <div id="hm-word-display" style="font-size:32px; letter-spacing:6px; margin:25px 0; font-weight:bold; color: var(--primary);"></div>
@@ -178,35 +161,30 @@
         <button class="btn btn-outline" onclick="goHome()">Back Home</button>
     </div>
 
-    <!-- COWS & BULLS SETUP -->
     <div id="view-cb-setup" class="view">
         <h2>Secret Number</h2>
-        <div class="instructions">Pick a 4-digit number with <b>unique</b> digits (e.g., 4071).<br><b>Bull:</b> Right digit, right spot.<br><b>Cow:</b> Right digit, wrong spot.</div>
-        <input type="number" id="cb-secret-input" placeholder="e.g. 1234">
+        <input type="number" id="cb-secret-input" placeholder="4 unique digits">
         <button class="btn btn-primary" onclick="cb_setSecret()">Ready</button>
-        <button class="btn btn-outline" onclick="goHome()">Cancel</button>
+        <button class="btn btn-outline" onclick="goHome()">Back Home</button>
     </div>
 
-    <!-- COWS & BULLS GAME -->
     <div id="view-cb-game" class="view">
         <h2>Cows & Bulls</h2>
-        <div id="cb-turn" class="status-msg">Waiting for partner...</div>
-        <div id="cb-history" style="max-height: 150px; overflow-y: auto; border: 1px solid #EEE; border-radius: 12px; padding: 10px; margin-bottom: 20px; font-size: 0.9rem;"></div>
+        <div id="cb-turn" class="status-msg">Waiting...</div>
+        <div id="cb-history" style="max-height: 150px; overflow-y: auto; border: 1px solid #EEE; border-radius: 12px; padding: 10px; margin-bottom: 20px;"></div>
         <div id="cb-input-area" style="display:none;">
-            <input type="number" id="cb-guess-input" placeholder="Enter guess">
+            <input type="number" id="cb-guess-input" placeholder="Guess">
             <button class="btn btn-primary" onclick="cb_makeGuess()">Guess</button>
         </div>
         <button class="btn btn-primary" id="cb-restart" style="display:none;" onclick="requestRestart()">Play Again</button>
         <button class="btn btn-outline" onclick="goHome()">Back Home</button>
     </div>
 
-    <!-- DOTS & BOXES -->
     <div id="view-dots" class="view">
         <h2>Dots & Boxes</h2>
-        <div class="instructions">Connect dots. Completing a square claims it and gives you an <b>extra</b> turn!</div>
         <div style="display:flex; justify-content: space-around; margin-bottom:10px; font-weight: 600;">
-            <span id="db-score-me" style="color: var(--primary);">You: 0</span>
-            <span id="db-score-partner" style="color: var(--secondary);">Them: 0</span>
+            <span id="db-score-me">You: 0</span>
+            <span id="db-score-partner">Them: 0</span>
         </div>
         <div id="db-turn" class="status-msg"></div>
         <div class="dots-board" id="dots-board"></div>
@@ -220,7 +198,9 @@
     let isMyTurn = false, gameActive = false;
     let mySym = '🧡', pSym = '⭐';
 
-    // --- SYSTEM ---
+    // --- CONNECTION LOGIC ---
+    function getCleanUrl() { return window.location.href.split('#')[0]; }
+
     window.onload = () => {
         const hash = window.location.hash;
         if (hash.startsWith('#join/')) {
@@ -231,16 +211,7 @@
         }
     };
 
-    function showView(id) {
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-        document.getElementById(id).classList.add('active');
-    }
-
-    function goHome() {
-        if(connection) connection.close();
-        if(peer) peer.destroy();
-        window.location.href = window.location.pathname; // Strips hash and reloads
-    }
+    function goHome() { window.location.replace(getCleanUrl()); }
 
     function initiateRoom(game) {
         currentGame = game;
@@ -250,45 +221,44 @@
 
     function createRoom() {
         showView('view-waiting');
-        const shortId = Math.random().toString(36).substring(2, 7);
-        peer = new Peer(shortId);
+        peer = new Peer(); // Let PeerJS generate a stable ID
         peer.on('open', (id) => {
             roomId = id; isHost = true;
-            const link = `${window.location.origin}${window.location.pathname}#join/${currentGame}/${roomId}`;
+            const link = `${getCleanUrl()}#join/${currentGame}/${roomId}`;
             document.getElementById('invite-link').value = link;
             document.getElementById('waiting-title').innerText = "Send Invite";
-            document.getElementById('waiting-subtitle').innerText = "Waiting for your partner to join...";
+            document.getElementById('waiting-subtitle').innerText = "Link is ready!";
             document.getElementById('link-area').style.display = "block";
         });
         peer.on('connection', (conn) => {
             connection = conn;
-            setupListeners();
+            handleData();
         });
+        peer.on('error', (err) => { alert("Peer Error: " + err.type); goHome(); });
     }
 
     function joinRoom() {
         showView('view-waiting');
-        document.getElementById('waiting-title').innerText = "Joining...";
         peer = new Peer();
         peer.on('open', () => {
             connection = peer.connect(roomId);
-            setupListeners();
-            connection.on('open', () => {
-                connection.send({type: 'joined'});
-                if(currentGame === 'cows') showView('view-cb-setup');
-                if(currentGame === 'tictactoe') ttt_init();
-                if(currentGame === 'dots') db_init();
-            });
+            handleData();
         });
+        peer.on('error', () => { alert("Room not found or expired."); goHome(); });
     }
 
-    function setupListeners() {
+    function handleData() {
+        connection.on('open', () => {
+            // Handshake to ensure both are ready
+            connection.send({ type: 'handshake' });
+        });
+
         connection.on('data', (data) => {
-            if (data.type === 'joined') {
-                if(currentGame === 'hangman') {
-                    connection.send({type: 'hm_init', word: hm_secretWord});
+            if (data.type === 'handshake') {
+                if (isHost && currentGame === 'hangman') {
+                    connection.send({ type: 'hm_init', word: hm_secretWord });
                     hm_start(hm_secretWord);
-                } else if(currentGame === 'cows') {
+                } else if (currentGame === 'cows') {
                     showView('view-cb-setup');
                 } else {
                     startGameLogic();
@@ -302,7 +272,8 @@
             if (data.type === 'cb_guess') cb_receiveGuess(data.guess);
             if (data.type === 'db_move') db_receiveMove(data.r, data.c);
         });
-        connection.on('close', () => { alert("Partner disconnected"); goHome(); });
+
+        connection.on('close', () => { alert("Partner disconnected."); goHome(); });
     }
 
     function startGameLogic() {
@@ -310,15 +281,20 @@
         if (currentGame === 'dots') db_init();
     }
 
+    function showView(id) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
     function copyLink() {
         const input = document.getElementById('invite-link');
         input.select(); document.execCommand('copy');
-        alert("Link copied! Paste it to your partner.");
+        alert("Copied!");
     }
 
     function shareWhatsApp() {
         const link = document.getElementById('invite-link').value;
-        window.open(`https://wa.me/?text=Come play ${currentGame} with me! 🧡 ${link}`);
+        window.open(`https://wa.me/?text=Come play with me! 🧡 ${link}`);
     }
 
     function requestRestart() {
@@ -343,25 +319,15 @@
     }
     function ttt_makeMove(i) {
         if(!gameActive || !isMyTurn || ttt_state[i] !== '') return;
-        ttt_state[i] = mySym;
-        isMyTurn = false;
+        ttt_state[i] = mySym; isMyTurn = false;
         connection.send({type: 'ttt_move', index: i});
-        ttt_updateUI();
-        ttt_checkWin();
+        ttt_updateUI(); ttt_checkWin();
     }
-    function ttt_receiveMove(i) {
-        ttt_state[i] = pSym;
-        isMyTurn = true;
-        ttt_updateUI();
-        ttt_checkWin();
-    }
+    function ttt_receiveMove(i) { ttt_state[i] = pSym; isMyTurn = true; ttt_updateUI(); ttt_checkWin(); }
     function ttt_updateUI() {
         const cells = document.querySelectorAll('.ttt-cell');
-        ttt_state.forEach((s, i) => {
-            cells[i].innerText = s;
-            cells[i].style.color = s === '🧡' ? 'var(--primary)' : 'var(--secondary)';
-        });
-        document.getElementById('ttt-turn').innerText = isMyTurn ? "Your Turn" : "Partner's Turn...";
+        ttt_state.forEach((s, i) => { cells[i].innerText = s; });
+        document.getElementById('ttt-turn').innerText = isMyTurn ? "Your Turn" : "Partner Thinking...";
     }
     function ttt_checkWin() {
         const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -372,20 +338,14 @@
                 document.getElementById('ttt-restart').style.display = 'block';
             }
         }
-        if(!ttt_state.includes('') && gameActive) {
-            gameActive = false;
-            document.getElementById('ttt-turn').innerText = "It's a tie! 🤝";
-            document.getElementById('ttt-restart').style.display = 'block';
-        }
     }
 
     // --- HANGMAN ---
     let hm_secretWord = '', hm_guessed = [], hm_lives = 6;
     function hm_setWordAndCreateRoom() {
         const val = document.getElementById('hm-input').value.toUpperCase().trim().replace(/[^A-Z]/g, '');
-        if(val.length < 2) return alert("Please enter a valid word.");
-        hm_secretWord = val;
-        createRoom();
+        if(val.length < 2) return alert("Enter a word!");
+        hm_secretWord = val; createRoom();
     }
     function hm_start(word) {
         showView('view-hangman');
@@ -394,7 +354,7 @@
             document.getElementById('hm-turn').innerText = "Partner is guessing...";
             document.getElementById('hm-keyboard').style.display = 'none';
         } else {
-            document.getElementById('hm-turn').innerText = "Find the word!";
+            document.getElementById('hm-turn').innerText = "Guess the word!";
             document.getElementById('hm-keyboard').style.display = 'flex';
             hm_buildKeyboard();
         }
@@ -417,10 +377,9 @@
         const won = hm_secretWord.split('').every(char => hm_guessed.includes(char));
         if(won || hm_lives <= 0) {
             gameActive = false;
-            document.getElementById('hm-turn').innerText = won ? "Word Guessed! 🎉" : "Out of tries!";
+            document.getElementById('hm-turn').innerText = won ? "Guessed! 🎉" : "Game Over!";
             document.getElementById('hm-word-display').innerText = hm_secretWord;
             document.getElementById('hm-restart').style.display = 'block';
-            document.getElementById('hm-keyboard').style.display = 'none';
         }
     }
     function hm_updateUI() {
@@ -433,27 +392,17 @@
     let cb_mySecret = '', cb_pSecret = '';
     function cb_setSecret() {
         const val = document.getElementById('cb-secret-input').value;
-        if(val.length !== 4 || new Set(val).size !== 4) return alert("Enter 4 unique digits!");
+        if(val.length !== 4) return alert("Need 4 digits");
         cb_mySecret = val;
         connection.send({type: 'cb_ready', secret: cb_mySecret});
         if(cb_pSecret) cb_begin();
-        else {
-            document.querySelector('#view-cb-setup h2').innerText = "Waiting...";
-            document.getElementById('cb-secret-input').disabled = true;
-        }
+        else document.querySelector('#view-cb-setup h2').innerText = "Waiting for partner...";
     }
-    function cb_partnerReady(sec) {
-        cb_pSecret = sec;
-        if(cb_mySecret) cb_begin();
-    }
-    function cb_begin() {
-        showView('view-cb-game');
-        gameActive = true; isMyTurn = isHost;
-        cb_updateTurn();
-    }
+    function cb_partnerReady(sec) { cb_pSecret = sec; if(cb_mySecret) cb_begin(); }
+    function cb_begin() { showView('view-cb-game'); gameActive = true; isMyTurn = isHost; cb_updateTurn(); }
     function cb_makeGuess() {
         const g = document.getElementById('cb-guess-input').value;
-        if(g.length !== 4 || new Set(g).size !== 4) return alert("Enter 4 unique digits!");
+        if(g.length !== 4) return;
         document.getElementById('cb-guess-input').value = '';
         connection.send({type:'cb_guess', guess: g});
         cb_processGuess(g, true);
@@ -462,27 +411,19 @@
     function cb_processGuess(g, byMe) {
         let b = 0, c = 0;
         const target = byMe ? cb_pSecret : cb_mySecret;
-        for(let i=0; i<4; i++) {
-            if(g[i] === target[i]) b++;
-            else if(target.includes(g[i])) c++;
-        }
+        for(let i=0; i<4; i++) { if(g[i] === target[i]) b++; else if(target.includes(g[i])) c++; }
         const item = document.createElement('div');
-        item.style.padding = "8px 0";
-        item.style.borderBottom = "1px solid #EEE";
-        item.innerHTML = `<b>${g}</b> (${byMe?'You':'Them'}): ${b} Bull, ${c} Cow`;
+        item.style.padding = "5px"; item.style.borderBottom = "1px solid #eee";
+        item.innerHTML = `<b>${g}</b>: ${b} Bull, ${c} Cow`;
         document.getElementById('cb-history').prepend(item);
         if(b === 4) {
             gameActive = false;
-            document.getElementById('cb-turn').innerText = byMe ? "You Found It! 🏆" : "They Found It!";
+            document.getElementById('cb-turn').innerText = byMe ? "Won! 🏆" : "They Won!";
             document.getElementById('cb-restart').style.display = 'block';
-            document.getElementById('cb-input-area').style.display = 'none';
-        } else {
-            isMyTurn = !byMe;
-            cb_updateTurn();
-        }
+        } else { isMyTurn = !byMe; cb_updateTurn(); }
     }
     function cb_updateTurn() {
-        document.getElementById('cb-turn').innerText = isMyTurn ? "Your Turn to Guess" : "Partner is Thinking...";
+        document.getElementById('cb-turn').innerText = isMyTurn ? "Your Guess" : "Partner's turn...";
         document.getElementById('cb-input-area').style.display = isMyTurn ? "block" : "none";
     }
 
@@ -490,32 +431,26 @@
     let db_lines = {}, db_scores = [0, 0];
     function db_init() {
         showView('view-dots');
-        db_scores = [0,0]; db_lines = {};
-        const board = document.getElementById('dots-board');
-        board.innerHTML = '';
+        const board = document.getElementById('dots-board'); board.innerHTML = '';
         for(let r=0; r<7; r++) {
             for(let c=0; c<7; c++) {
-                const el = document.createElement('div');
-                el.id = `db-${r}-${c}`;
+                const el = document.createElement('div'); el.id = `db-${r}-${c}`;
                 if(r%2===0 && c%2===0) el.className = 'dot';
                 else if(r%2===0) { el.className = 'h-line'; el.onclick = () => db_move(r,c); }
                 else if(c%2===0) { el.className = 'v-line'; el.onclick = () => db_move(r,c); }
-                else { el.className = 'd-box'; el.style.color = 'var(--primary)'; }
+                else { el.className = 'd-box'; }
                 board.appendChild(el);
             }
         }
-        gameActive = true; isMyTurn = isHost;
-        db_updateUI();
+        gameActive = true; isMyTurn = isHost; db_updateUI();
     }
     function db_move(r, c) {
         if(!gameActive || !isMyTurn || db_lines[`${r}-${c}`]) return;
-        db_apply(r, c, true);
-        connection.send({type: 'db_move', r, c});
+        db_apply(r, c, true); connection.send({type: 'db_move', r, c});
     }
     function db_receiveMove(r, c) { db_apply(r, c, false); }
     function db_apply(r, c, byMe) {
-        db_lines[`${r}-${c}`] = true;
-        document.getElementById(`db-${r}-${c}`).classList.add('claimed');
+        db_lines[`${r}-${c}`] = true; document.getElementById(`db-${r}-${c}`).classList.add('claimed');
         let scored = false;
         const check = (br, bc) => {
             if(br<0 || br>6 || bc<0 || bc>6 || r%2===c%2) return;
@@ -533,14 +468,14 @@
         db_updateUI();
         if(db_scores[0] + db_scores[1] === 9) {
             gameActive = false;
-            document.getElementById('db-turn').innerText = db_scores[0] > db_scores[1] ? "You Win! 🧡" : "Partner Wins! ✨";
+            document.getElementById('db-turn').innerText = db_scores[0] > db_scores[1] ? "You Win!" : "Partner Wins!";
             document.getElementById('db-restart').style.display = 'block';
         }
     }
     function db_updateUI() {
         document.getElementById('db-score-me').innerText = `You: ${db_scores[0]}`;
         document.getElementById('db-score-partner').innerText = `Them: ${db_scores[1]}`;
-        document.getElementById('db-turn').innerText = isMyTurn ? "Your turn to draw" : "Partner's turn...";
+        document.getElementById('db-turn').innerText = isMyTurn ? "Your turn" : "Partner's turn";
     }
 </script>
 
